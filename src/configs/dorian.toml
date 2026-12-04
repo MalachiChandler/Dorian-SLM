@@ -8,6 +8,12 @@ embedding_dim = 256
 num_heads = 8
 num_layers = 12
 
+[tokenizer]
+mint_map_path = '/content/drive/MyDrive/Colab Notebooks/DMT/50kmint_map.pickle'
+merge_rank_path = '/content/drive/MyDrive/Colab Notebooks/DMT/50kmerge_rank.pickle'
+encode_map_path = '/content/drive/MyDrive/Colab Notebooks/DMT/50kencodeMap.pickle'
+decode_map_path = '/content/drive/MyDrive/Colab Notebooks/DMT/50kdecodeMap.pickle'
+
 [training]
 batch_size = 16
 max_learning_rate = 2e-4
