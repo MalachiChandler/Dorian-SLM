@@ -7,7 +7,7 @@ gc.collect()
 torch.cuda.empty_cache()
 import tomllib
 from pathlib import Path
-from model.dorian import DorianSLM
+from src.model.dorian import DorianSLM
 from tokenizer import tokenizer
 import pickle
 import re
