@@ -79,4 +79,4 @@ class Dorian_SLM(nn.Module):
 
   def show_params(self):
     param_count = sum(p.numel() for p in self.parameters())
-    print(param_count)
+    print("Total Parameter Count:", param_count)
