@@ -8,7 +8,7 @@ with open(config_path, "rb") as f:
   config = tomllib.load(f)
 
 if config['model']['architecture'] == "LLM_standard":
-  from standard_layer import layer
+  from .standard_layer import layer
 
 # Creating class for model
 class Dorian_SLM(nn.Module):
