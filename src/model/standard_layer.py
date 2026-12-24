@@ -1,5 +1,5 @@
 import torch.nn as nn
-from attention import multi_head
+from .attention import multi_head
 
 # Class for a single transformer layer/block
 class layer(nn.Module):
