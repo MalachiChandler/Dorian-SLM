@@ -7,8 +7,11 @@ gc.collect()
 torch.cuda.empty_cache()
 import tomllib
 from pathlib import Path
-from src.model.dorian import DorianSLM
-from tokenizer import tokenizer
+import sys
+SRC = Path(__file__).resolve().parent / "src"
+sys.path.insert(0, str(SRC))
+from model.dorian import DorianSLM
+from tokenizer.BPEtokenizer import tokenizer
 import pickle
 import re
 torch.cuda.empty_cache()
