@@ -7,10 +7,7 @@ gc.collect()
 torch.cuda.empty_cache()
 import tomllib
 from pathlib import Path
-import sys
-SRC = Path(__file__).resolve().parent / "src"
-sys.path.insert(0, str(SRC))
-from model.dorian import DorianSLM
+from model.dorian import Dorian_SLM
 from tokenizer.BPEtokenizer import tokenizer
 import pickle
 import re
