@@ -1,3 +1,4 @@
+import torch
 import torch.nn as nn
 import tomllib
 from pathlib import Path
