@@ -53,8 +53,8 @@ class trainer():
         model = Dorian_SLM(V , C , T, NH, NL).to(device)
         max_optim_steps = len(pre_training)//(B*T*accum_steps)
         warmup_steps = round(max_optim_steps*0.02)
-        if self.config[optimizer][name] == "AdamW":
-            optimizer = torch.optim.AdamW(model.parameters() , lr = get_lr(0, max_optim_steps, max_lr, max_optim_steps), betas=tuple(self.config[optimizer][betas]), weight_decay=self.config[optimizer][weight_decay])
+        if self.config["optimizer"]["name"] == "AdamW":
+            optimizer = torch.optim.AdamW(model.parameters() , lr = get_lr(0, max_optim_steps, max_lr, max_optim_steps), betas=tuple(self.config['optimizer']['betas']), weight_decay=self.config['optimizer']['weight_decay'])
         scaler = torch.amp.GradScaler("cuda" if torch.cuda.is_available() else "cpu")
         optimizer_step = avg_loss = last_checkpoint = step = 0
         min_loss = float('inf')
