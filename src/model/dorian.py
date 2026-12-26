@@ -3,6 +3,7 @@ import torch.nn as nn
 import math
 import tomllib
 from pathlib import Path
+from torch.nn import functional as F
 
 ROOT = Path(__file__).resolve().parent.parent
 config_path = ROOT / "configs" / "dorian.toml"
