@@ -67,7 +67,7 @@ class trainer():
         B = self.config["training"]["batch_size"] # batch size
         T = self.config["model"]["context_length"] # sequence length
         C = self.config["model"]["embedding_dim"] # embedding dimentions
-        V = len(BPEtokenizer.decodeMap) # vocabulary size
+        V = len(BPEtokenizer.decodeMap) + 1 # vocabulary size
         NH = self.config["model"]["num_heads"] # number of attention heads
         NL = self.config["model"]["num_layers"] # number of transformer layers
         accum_steps = self.config["training"]["gradient_accumulation_steps"] # number of steps for gradient accumulation, multiplies batch size
