@@ -64,6 +64,7 @@ class Dorian_SLM(nn.Module):
     self.eval()
     seed_text = torch.zeros((1,1) , dtype=torch.long , device=device) if seed_text==None else seed_text.to(device)
     final_text = seed_text
+    T = self.pos_embedding.weight.shape[0]
     for i in range(gen_len):
       seed_text = seed_text[:,-T:]
       logits = self(seed_text)
