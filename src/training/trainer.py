@@ -149,7 +149,7 @@ class trainer():
                   " Learning Rate: ", optimizer.param_groups[0]["lr"], "\n",
                   #" Gradient Norm: ", round(total_norm,2),"\n",
                   " Perplexity: ", round(math.exp(loss.item()*accum_steps),1),"\n",
-                  " Tokens seen: ", (i*B*T)//accum_steps, sep="")
+                  " Tokens seen: ", (i*B*T), sep="")
             avg_loss = 0
         
           if i % self.config['training']['validation_checks']==0:
