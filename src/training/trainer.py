@@ -62,7 +62,7 @@ class trainer():
         BPEtokenizer.pickle_load(locations)
         
         pre_training = torch.load(self.config["data"]["dataset_path"], weights_only=True)
-        validatin = torch.load(self.config["data"]["validation_path"], weights_only=True)
+        validation = torch.load(self.config["data"]["validation_path"], weights_only=True)
         
         B = self.config["training"]["batch_size"] # batch size
         T = self.config["model"]["context_length"] # sequence length
