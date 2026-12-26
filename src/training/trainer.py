@@ -18,6 +18,34 @@ ROOT = Path(__file__).resolve().parent.parent
 # Load config
 config_path = ROOT / "configs" / "dorian.toml"
 
+# Creating function that makes training batches
+def get_batch(data , B , T , device, dynamicBatching=True):
+  batch = torch.zeros(B,T, dtype=torch.long)
+  target = torch.zeros(B,T, dtype=torch.long)
+  start = 0
+  for i in range(B):
+    if dynamicBatching:
+      start = torch.randint(0 , len(data)-(T+1) , (1,)).item()
+      batch[i] = data[start : start + T]
+      target[i] = data[start+1 : start+T+1]
+    else:
+      batch[i] = data[start : start+T]
+      target[i] = data[start+1 : start+1+T]
+      start += T
+  return batch.to(device) , target.to(device)
+
+def get_lr(step, warmup_steps, max_lr, max_steps, cosine_decay=True):
+  min_lr = max_lr / 10
+  # Linear warmup
+  if step < warmup_steps:
+      return max_lr * (step + 1) / warmup_steps
+  # Cosine decay
+  if cosine_decay:
+    progress = (step - warmup_steps) / (max_steps - warmup_steps)
+    progress = min(progress, 1.0)
+    return min_lr + 0.5 * (max_lr - min_lr) * (1 + math.cos(math.pi * progress))
+  else: return max_lr
+
 class trainer():
     def __init__(self, config_path=config_path):
         with open(config_path, "rb") as f:
