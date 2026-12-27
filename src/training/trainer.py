@@ -1,7 +1,7 @@
 import os
 import math
-import torch
 os.environ["CUDA_LAUNCH_BLOCKING"] = "1"
+import torch
 import gc
 gc.collect()
 torch.cuda.empty_cache()
@@ -106,20 +106,21 @@ class trainer():
         for i in range(step, len(pre_training)//(B*T)):
         # Forward pass
           batch , target = get_batch(pre_training , B , T , device)
+
+          ## De-Bugging Tokenizer ##
+          if batch.min().item() < 0 or batch.max().item() >= model.embeddingTable.num_embeddings:
+          print("EMBEDDING KEY OUT OF BOUNDS!")
+          print("Batch dtype:", batch.dtype)
+          print("Batch shape:", batch.shape)
+          print("Batch range:", batch.min().item(), batch.max().item())
+          print("Embedding range: 0 :", model.embeddingTable.num_embeddings)
+          break
+          
           with torch.autocast('cuda'):
             logits , loss = model(batch, target, NH)
           loss = loss/accum_steps
           scaler.scale(loss).backward()
           avg_loss += loss.item()
-
-          ## De-Bugging Tokenizer ##
-          if batch.min().item() < 0 or batch.max().item() > model.embeddingTable.num_embeddings:
-            print("EMBEDDING KEY OUT OF BOUNDS!")
-            print("Batch dtype:", batch.dtype)
-            print("Batch shape:", batch.shape)
-            print("Batch range:", batch.min().item(), batch.max().item())
-            print("Embedding range: 0 :", model.embeddingTable.num_embeddings)
-            break
           
         # Optimizer & LR Updates
           if (i+1) % accum_steps == 0:
