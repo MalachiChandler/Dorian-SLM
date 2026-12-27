@@ -113,7 +113,8 @@ class trainer():
           avg_loss += loss.item()
 
           ## De-Bugging Tokenizer ##
-          if batch.min().item() <= 0 or batch.max().item() > model.embeddingTable.num_embeddings:
+          if batch.min().item() < 0 or batch.max().item() > model.embeddingTable.num_embeddings:
+            print("EMBEDDING KEY OUT OF BOUNDS!")
             print("Batch dtype:", batch.dtype)
             print("Batch shape:", batch.shape)
             print("Batch range:", batch.min().item(), batch.max().item())
