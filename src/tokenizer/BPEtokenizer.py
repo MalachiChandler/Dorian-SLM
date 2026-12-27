@@ -27,7 +27,7 @@ class tokenizer():
         # saving pair locations
         if char<len(text[word])-1:
           pair = (encoded[word][char],self.encodeMap[text[word][char+1]])
-          if pair in mint_map_copy: minHeap.append((self.merge_rank[mint_map_copy[pair]], pair, word, char))
+          if pair in mint_map_copy: minHeap.append((mint_map_copy[pair], pair, word, char))
     heapq.heapify(minHeap)
     # merge loop
     while minHeap:
@@ -42,11 +42,11 @@ class tokenizer():
         # update left
         if char>0:
           pl = (encoded[word][char-1], mint_map_copy[pair])
-          if pl in mint_map_copy: heapq.heappush(minHeap,(self.merge_rank[mint_map_copy[pl]], pl, word, char-1))
+          if pl in mint_map_copy: heapq.heappush(minHeap,(mint_map_copy[pl], pl, word, char-1))
         # update right
         if char<len(encoded[word])-2:
           pr = (mint_map_copy[pair], encoded[word][char+1])
-          if pr in mint_map_copy: heapq.heappush(minHeap,(self.merge_rank[mint_map_copy[pr]], pr, word, char))
+          if pr in mint_map_copy: heapq.heappush(minHeap,(mint_map_copy[pr], pr, word, char))
     return [token for word in encoded for token in word]
 
   def BPDecode(self, encoded_text):
