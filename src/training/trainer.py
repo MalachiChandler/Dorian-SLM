@@ -78,7 +78,7 @@ class trainer():
 
         ## Training loop ##
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-        model = Dorian_SLM(V , C , T, NH, NL).to(device)
+        model = Dorian_SLM(V , C , T, n_heads=NH, n_layers=NL).to(device)
         max_optim_steps = len(pre_training)//(B*T*accum_steps)
         warmup_steps = round(max_optim_steps*0.02)
         if self.config["optimizer"]["name"] == "AdamW":
