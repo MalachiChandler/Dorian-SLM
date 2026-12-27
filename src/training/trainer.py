@@ -111,6 +111,14 @@ class trainer():
           loss = loss/accum_steps
           scaler.scale(loss).backward()
           avg_loss += loss.item()
+
+          ## De-Bugging Tokenizer ##
+          if batch.min().item() >= 0 or batch.max().item() < model.embeddingTable.num_embeddings:
+            print("Batch dtype:", batch.dtype)
+            print("Batch shape:", batch.shape)
+            print("Batch range:", batch.min().item(), batch.max().item())
+            break
+          
         # Optimizer & LR Updates
           if (i+1) % accum_steps == 0:
             scaler.unscale_(optimizer)
