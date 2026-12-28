@@ -66,7 +66,7 @@ class tokenizer():
       possible_chunks = round(len(text) / chunk_size)
       chunk_idx = random.randrange(possible_chunks)
       return text[chunk_idx*chunk_size : chunk_idx*chunk_size + chunk_size]
-    maxCode = len(encodeMap)
+    maxCode = max(decodeMap.keys()) + 1
     chunk = get_chunk(training_data, training_chunk_size)
     chunk = re.findall(REGEX, chunk)
     if len(merge_rank) == 0:
@@ -161,10 +161,18 @@ class tokenizer():
               pair_counts.pop(dupla, None)
         pair_locations.pop(pair, None)
         pair_counts.pop(pair, None)
+        
+      ## Debugging ##
+      new_token = decodeMap[pair[0]] + decodeMap[pair[1]]
+      if new_token in encodeMap:
+        print("DUPLICATE TOKEN DETECTED!")
+        print("Existing ID:", encodeMap[new_token])
+        print("New ID:", maxCode)
       mint_map.update({maxCode : pair})
       merge_rank.update({ maxCode : max(merge_rank[pair[0]], merge_rank[pair[1]])+1 })
       decodeMap.update({maxCode : decodeMap[pair[0]] + decodeMap[pair[1]]})
       encodeMap.update({decodeMap[maxCode] : maxCode})
+      
       # Sanity Checking
       if maxCode % round(max_vocab_size*0.10) == 0:
         print((maxCode/max_vocab_size)*100, "% complete, ", maxCode, " tokens", sep="")
@@ -172,6 +180,18 @@ class tokenizer():
     if len(encodeMap) == len(decodeMap) and len(encodeMap) == max_vocab_size:
       print("Tokenizer training complete! :)")
     else: print("Something isn't right. :(")
+    # Check ID continuity
+    expected_ids = set(range(len(decodeMap)))
+    actual_ids = set(decodeMap.keys())
+    missing = expected_ids - actual_ids
+    extra = actual_ids - expected_ids
+    print("Decode map size:", len(decodeMap))
+    print("Missing IDs:", sorted(missing))
+    print("Unexpected IDs:", sorted(extra))
+    # Check reverse mapping
+    for token_id, token_string in decodeMap.items():
+        if encodeMap.get(token_string) != token_id:
+            print("Mapping mismatch:", token_id, repr(token_string))
     self.encodeMap = encodeMap
     self.decodeMap = decodeMap
     self.mint_map = mint_map
