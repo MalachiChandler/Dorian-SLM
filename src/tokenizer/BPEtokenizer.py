@@ -67,6 +67,7 @@ class tokenizer():
       chunk_idx = random.randrange(possible_chunks)
       return text[chunk_idx*chunk_size : chunk_idx*chunk_size + chunk_size]
     maxCode = max(decodeMap.keys())
+    max_vocab_size -= 1
     chunk = get_chunk(training_data, training_chunk_size)
     chunk = re.findall(REGEX, chunk)
     if len(merge_rank) == 0:
