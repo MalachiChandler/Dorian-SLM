@@ -42,7 +42,7 @@ def get_lr(step, min_lr, max_lr, warmup_steps, max_steps, cosine_decay=True):
       return max_lr * (step + 1) / warmup_steps
   # Cosine decay
   if cosine_decay:
-    progress = (step - warmup_steps) / (max_steps - warmup_steps)
+    progress = (step - warmup_steps) / divisor
     progress = min(progress, 1.0)
     return min_lr + 0.5 * (max_lr - min_lr) * (1 + math.cos(math.pi * progress))
   else: return max_lr
@@ -79,7 +79,7 @@ class trainer():
         ## Training loop ##
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         model = Dorian_SLM(V , C , T, n_heads=NH, n_layers=NL).to(device)
-        max_optim_steps = len(pre_training)//(B*T*accum_steps)
+        max_optim_steps = max(1, len(pre_training)//(B*T*accum_steps))
         warmup_percent = self.config["training"]["warmup_percent"]
         warmup_steps = round(max_optim_steps*warmup_percent)
         if self.config["optimizer"]["name"] == "AdamW":
