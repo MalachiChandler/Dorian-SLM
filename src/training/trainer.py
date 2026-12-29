@@ -184,3 +184,9 @@ class trainer():
               last = j
             model.train()
         model.eval()
+        genText = model.generate(T, device, x, 0.7)
+        text = BPEtokenizer.BPDecode(genText[0].tolist())
+        last = 0
+        for j in range(0,len(text),len(text)//3):
+          print(text[last:j])
+          last = j
