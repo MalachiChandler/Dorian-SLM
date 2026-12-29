@@ -183,6 +183,13 @@ class trainer():
               print(text[last:j])
               last = j
             model.train()
+        torch.save({
+            "step" : 0,
+            "model" : model.state_dict(),
+            "optimizer" : optimizer.state_dict(),
+            "optimizer step" : 0,
+            "scaler" : scaler.state_dict()},
+            checkpoint_save_to)
         model.eval()
         genText = model.generate(T, device, x, 0.7)
         text = BPEtokenizer.BPDecode(genText[0].tolist())
