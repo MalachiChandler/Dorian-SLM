@@ -34,7 +34,9 @@ def get_batch(data , B , T , device, dynamicBatching=True):
       start += T
   return batch.to(device) , target.to(device)
 
-def get_lr(step, min_lr, max_lr, warmup_steps, max_steps, cosine_decay=True, ):
+def get_lr(step, min_lr, max_lr, warmup_steps, max_steps, cosine_decay=True):
+  divisor = max_steps-warmup_steps
+  if max_steps == warmup_steps: divisor = max_steps
   # Linear warmup
   if step < warmup_steps:
       return max_lr * (step + 1) / warmup_steps
