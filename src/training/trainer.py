@@ -129,7 +129,7 @@ class trainer():
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(optimizer)
             scaler.update()
-            lr = get_lr(optimizer_step, self.config["training"]["min_lr"], config["training"]["max_lr"], warmup_steps, max_optim_steps)
+            lr = get_lr(optimizer_step, self.config["training"]["min_lr"], self.config["training"]["max_lr"], warmup_steps, max_optim_steps)
             for group in optimizer.param_groups:
               group["lr"] = lr
             optimizer_step += 1
