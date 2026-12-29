@@ -96,7 +96,7 @@ class trainer():
 
         # If loading from a checkpoint
         if load_checkpoint:
-          checkpoint = torch.load(checkpoint_load_path)
+          checkpoint = torch.load(checkpoint_load_path, map_location=device)
           model.load_state_dict(checkpoint["model"])
           optimizer.load_state_dict(checkpoint["optimizer"])
           step = checkpoint["step"]
