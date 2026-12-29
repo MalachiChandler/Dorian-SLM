@@ -16,7 +16,9 @@ decode_map_path = '/content/drive/MyDrive/Colab Notebooks/DMT/50kdecodeMap.pickl
 
 [training]
 batch_size = 16
-max_learning_rate = 2e-4
+min_lr = 2e-5
+max_lr = 2e-4
+warmup_percent = 0.02
 gradient_accumulation_steps = 16
 validation_checks = 2000
 progress_checks = 500
