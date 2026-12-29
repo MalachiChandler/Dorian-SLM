@@ -34,8 +34,7 @@ def get_batch(data , B , T , device, dynamicBatching=True):
       start += T
   return batch.to(device) , target.to(device)
 
-def get_lr(step, warmup_steps, max_lr, max_steps, cosine_decay=True):
-  min_lr = max_lr / 10
+def get_lr(step, min_lr, max_lr, warmup_steps, max_steps, cosine_decay=True, ):
   # Linear warmup
   if step < warmup_steps:
       return max_lr * (step + 1) / warmup_steps
@@ -71,7 +70,6 @@ class trainer():
         NH = self.config["model"]["num_heads"] # number of attention heads
         NL = self.config["model"]["num_layers"] # number of transformer layers
         accum_steps = self.config["training"]["gradient_accumulation_steps"] # number of steps for gradient accumulation, multiplies batch size
-        max_lr = self.config["training"]["max_learning_rate"] # maximum cap for the learning rate
         
         checkpoint_save_to = self.config['checkpoint']['save_to']
         checkpoint_load_path = self.config['checkpoint']['load_from']
@@ -80,9 +78,10 @@ class trainer():
         device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
         model = Dorian_SLM(V , C , T, n_heads=NH, n_layers=NL).to(device)
         max_optim_steps = len(pre_training)//(B*T*accum_steps)
-        warmup_steps = round(max_optim_steps*0.02)
+        warmup_percent = config["trainer"]["warmup_percent"]
+        warmup_steps = round(max_optim_steps*warmup_percent)
         if self.config["optimizer"]["name"] == "AdamW":
-            optimizer = torch.optim.AdamW(model.parameters() , lr = get_lr(0, max_optim_steps, max_lr, max_optim_steps), betas=tuple(self.config['optimizer']['betas']), weight_decay=self.config['optimizer']['weight_decay'])
+            optimizer = torch.optim.AdamW(model.parameters() , lr = get_lr(0, config["trainer"]["min_lr"], config["trainer"]["max_lr"], warmup_steps, max_optim_steps), betas=tuple(self.config['optimizer']['betas']), weight_decay=self.config['optimizer']['weight_decay'])
         scaler = torch.amp.GradScaler("cuda" if torch.cuda.is_available() else "cpu")
         optimizer_step = avg_loss = last_checkpoint = step = 0
         min_loss = float('inf')
@@ -128,7 +127,7 @@ class trainer():
             torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
             scaler.step(optimizer)
             scaler.update()
-            lr = get_lr(optimizer_step, max_optim_steps, max_lr, max_optim_steps, False)
+            lr = get_lr(optimizer_step, config["trainer"]["min_lr"], config["trainer"]["max_lr"], warmup_steps, max_optim_steps)
             for group in optimizer.param_groups:
               group["lr"] = lr
             optimizer_step += 1
